@@ -1,57 +1,68 @@
-# Financial Bot
+# Pl-bot (Zara)
 
-## Overview
-This project aims to create a financial bot capable of analyzing profit and loss (P&L) statements and other financial documents. The bot allows users to upload PDFs and ask questions related to the contents of the document, providing insights based on the financial data extracted.
+**Zara** is a P&L document assistant: upload profit-and-loss PDFs, extract structured line items, and ask grounded questions.
 
-## Features
-- **PDF Analysis**: The bot extracts and analyzes financial terms and statements from a PDF document.
-- **User Interaction**: Users can ask questions related to the document's financial data, and the bot will respond with relevant information.
-- **Fast Response**: The bot uses the Gemini-1.5-flash model, which caches information and provides faster response times.
+This release modernizes the original Streamlit + Gemini prototype:
 
-## Requirements
-- Python 3.8 or higher
-- Streamlit for web deployment
-- GitHub repository access
+- **Google Gen AI SDK** (`google-genai`) instead of legacy `google-generativeai`
+- Default model **`gemini-3.5-flash-lite`** (fast document/extract workloads)
+- **API key from env** (`GEMINI_API_KEY` / `GOOGLE_API_KEY`) — no secrets in source
+- **Offline heuristic extract** when no key is set
+- Packaged modules + **pytest** coverage for parsing/Q&A fallbacks
+- Temp PDF handling via `tempfile` (no leftover `temp.pdf` in the repo root)
 
-## Installation & Setup
+## Quick start
 
-### 1. Clone the Repository
-Clone the repository from GitHub to your local machine:
 ```bash
 git clone https://github.com/nj7782/Pl-bot.git
+cd Pl-bot
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+export GEMINI_API_KEY=your_key_here
+streamlit run main.py
 ```
 
-### 2. Install Dependencies
-Navigate to the project directory and install the required libraries:
+Or:
+
+```bash
+streamlit run pl_bot/app.py
+```
+
+## Usage
+
+1. Upload one or more financial PDFs
+2. Click **Analyze PDFs**
+3. Review the structured P&L extract
+4. Chat with Zara about revenue, expenses, margins, net profit, etc.
+
+Without an API key, Zara still attempts a regex-based metric extract from text-based PDFs.
+
+## Project layout
+
+```text
+main.py                 # Streamlit entrypoint
+pl_bot/
+  app.py                # UI
+  analyze.py            # Gemini + offline structuring / Q&A
+  extract.py            # pdfplumber + heuristics
+  config.py             # model + env
+tests/
+samples/sample_pnl.txt
+```
+
+## Tests
+
 ```bash
 pip install -r requirements.txt
+pytest -q
 ```
 
-### 3. Run the Application Locally
-To run the bot locally, use Streamlit to start the web interface:
-```bash
-streamlit run app.py
-```
-This will launch the app on your browser.
+## Security note
 
-### 4. Upload a PDF
-- Once the app is running, you'll be prompted to upload a PDF document containing financial data.
-- The bot will analyze the document and process the relevant financial terms.
+If an older commit ever contained a hard-coded Gemini key, **rotate that key** in Google AI Studio and use environment variables going forward.
 
-### 5. Ask Questions
-- After uploading the document, you can ask the bot questions related to its content.
-- Example questions include:
-  - "What is the total revenue?"
-  - "What is the net profit?"
+## License
 
-### 6. Review the Results
-- The bot will generate and return answers based on the data extracted from the uploaded document.
-
-## Model Used
-- **Gemini-1.5-flash**: This model is used for efficient processing. It caches the extracted information and generates output in a minimal time.
-
-## Troubleshooting
-- **No Response**: If the bot doesn't respond, ensure that the PDF is correctly uploaded and contains relevant financial data.
-- **Performance Issues**: If the app is slow, try running it on a machine with better resources or reduce the document size.
-
-
+Use freely for your own projects; respect Google Gen AI and dependency licenses.

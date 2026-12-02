@@ -1,0 +1,19 @@
+Acme Corp
+Consolidated Statement of Operations
+Year Ended December 31, 2025
+
+Total Revenue                          $2,400,000
+Cost of Goods Sold                       900,000
+Gross Profit                           1,500,000
+
+Operating Expenses
+  Sales & Marketing                      320,000
+  Research & Development                 210,000
+  General & Administrative               170,000
+Total Operating Expenses                 700,000
+
+Operating Income                         800,000
+Interest Expense                          40,000
+Income Before Taxes                      760,000
+Income Tax Expense                       140,000
+Net Profit                               620,000
