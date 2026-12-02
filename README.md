@@ -59,10 +59,6 @@ pip install -r requirements.txt
 pytest -q
 ```
 
-## Security note
-
-If an older commit ever contained a hard-coded Gemini key, **rotate that key** in Google AI Studio and use environment variables going forward.
-
 ## License
 
 Use freely for your own projects; respect Google Gen AI and dependency licenses.
